@@ -1,0 +1,72 @@
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+}
+
+html {
+  --mat-sys-surface: var(--bg);
+  --mat-sys-on-surface: var(--on-surface);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--on-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+a:hover { text-decoration: underline; }
+:root,
+:root[data-theme="light"],
+:root[data-theme="dark"] {
+  --font-family-base: "Open Sans", system-ui, -apple-system, "Segoe UI",
+  Roboto, Ubuntu, Cantarell, Arial, "Noto Sans", sans-serif;
+
+  --mdc-typography-font-family: var(--font-family-base);
+  --mat-app-typography-font-family: var(--font-family-base);
+  --page-gutter: clamp(16px, 3.5vw, 40px);
+  --header-offset: clamp(64px, 10vh, 96px);
+  --grid-gap: clamp(12px, 2vw, 20px);
+
+}
+
+html, body {
+  font-family: var(--font-family-base), sans-serif;
+  font-size: var(--fs-body-l);
+  line-height: var(--lh-body-l);
+}
+
+
+.icon {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  background-color: currentColor;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+}
+
+.i-chevron-right   { mask-image: url('/icons/mask/chevron-right.png');    -webkit-mask-image: url('/icons/mask/chevron-right.png'); }
+.i-chevron-left    { mask-image: url('/icons/mask/chevron-left.png');     -webkit-mask-image: url('/icons/mask/chevron-left.png'); }
+.i-user            { mask-image: url('/icons/mask/user.png');             -webkit-mask-image: url('/icons/mask/user.png'); }
+.i-suitcase        { mask-image: url('/icons/mask/suitcase.png');         -webkit-mask-image: url('/icons/mask/suitcase.png'); }
+.i-car-door        { mask-image: url('/icons/mask/door.png');         -webkit-mask-image: url('/icons/mask/door.png'); }
+.i-transmission    { mask-image: url('/icons/mask/transmission.png');     -webkit-mask-image: url('/icons/mask/transmission.png'); }
+.i-fuel            { mask-image: url('/icons/mask/fuel.png');             -webkit-mask-image: url('/icons/mask/fuel.png'); }
+.i-airplane        { mask-image: url('/icons/mask/airplane.png');         -webkit-mask-image: url('/icons/mask/airplane.png'); }
+.i-snowflake     { mask-image: url('/icons/mask/snowflake.png');         -webkit-mask-image: url('/icons/mask/snowflake.png'); }

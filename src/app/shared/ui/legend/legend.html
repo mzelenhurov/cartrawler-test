@@ -1,0 +1,23 @@
+<section class="legend">
+  <div class="item">
+    <span class="icon i-airplane takeoff" aria-hidden="true"></span>
+    <div class="text">
+      <div class="label ty-subtitle-s">Pickup</div>
+      <div class="value ty-body-m fw-semibold">
+        {{ trip?.pickUpLocation }} • {{ trip?.pickUpDateTime | date:'medium' }}
+      </div>
+    </div>
+  </div>
+
+  <div class="sep" aria-hidden="true"></div>
+
+  <div class="item">
+    <span class="icon i-airplane landing" aria-hidden="true"></span>
+    <div class="text">
+      <div class="label ty-subtitle-s">Return</div>
+      <div class="value ty-body-m fw-semibold">
+        {{ trip?.returnLocation }} • {{ trip?.returnDateTime | date:'medium' }}
+      </div>
+    </div>
+  </div>
+</section>

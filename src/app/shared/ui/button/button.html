@@ -1,0 +1,10 @@
+<button
+  class="btn"
+  [class.full]="fullWidth"
+  [disabled]="disabled || loading"
+  [attr.type]="type"
+  (click)="clicked.emit($event)"
+>
+
+  <span class="label"><ng-content></ng-content></span>
+</button>

@@ -1,0 +1,65 @@
+<article class="card" (click)="toggle()" (keyup.enter)="toggle()" tabindex="0" role="button"
+         [attr.aria-expanded]="open()">
+  <div class="media">
+    <img
+      ngSrc="{{ car.pictureUrl }}"
+      alt="{{ (car.vendorName + ' ' + car.name) }}"
+      class="photo"
+      width="600" height="338"
+      priority="true"
+    />
+    <div class="info">
+      <div class="title ty-subtitle-m">
+        <span class="vendor">{{ car.vendorName }}</span>
+        <span class="name"> {{ car.name }}</span>
+        <span class="doors" > • {{ car.doors}}</span>
+      </div>
+      <div class="price ty-title-s fw-bold">
+        {{ car.price | currency: (car.currency || 'USD') : 'symbol-narrow' : '1.0-0' }}
+      </div>
+    </div>
+  </div>
+</article>
+
+<mat-expansion-panel class="card-panel" [expanded]="open()" hideToggle
+                     (click)="$event.stopPropagation()">
+  <div class="details">
+    <div class="row">
+      <span class="label">Name</span><span class="value">{{ car.name }}</span>
+    </div>
+    <div class="row">
+      <span class="label">Vendor</span><span class="value">{{ car.vendorName }}</span>
+    </div>
+    <div class="row">
+      <span class="label"> <i class="icon i-car-door" style="color: var(--on-surface)"></i> Doors</span><span class="value">{{ car.doors }}</span>
+    </div>
+    <div class="row">
+      <span class="label"> <i class="icon i-transmission" style="color: var(--on-surface)"></i> Transmission</span><span class="value">{{ car.transmission }}</span>
+    </div>
+    <div class="row">
+      <span class="label"> <i class="icon i-fuel" style="color: var(--on-surface)"></i>Fuel</span><span class="value">{{ car.fuel }}</span>
+    </div>
+    <div class="row">
+      <span class="label"> <i class="icon i-suitcase" style="color: var(--on-surface)"></i>Bags</span><span class="value">{{ car.baggage }}</span>
+    </div>
+    <div class="row">
+      <span class="label"> <i class="icon i-user" style="color: var(--on-surface)"></i>Seats</span><span class="value">{{ car.passengers }}</span>
+    </div>
+    <div class="row">
+      <span class="label"> <i class="icon i-snowflake" style="color: var(--on-surface)"></i>Air Condition</span><span class="value">{{ car!.airCondition ? 'Yes' : 'No' }}</span>
+    </div>
+    <div class="row">
+      <span class="label">Drive</span><span class="value">{{ car.drive }}</span>
+    </div>
+    <div class="row">
+      <span class="label">Price</span>
+      <span class="value">
+            {{ car.price | currency: (car.currency || 'USD') : 'symbol-narrow' : '1.0-0' }}
+          </span>
+    </div>
+    <div class="details-button">
+      <app-button (clicked)="onDetails()">View details</app-button>
+    </div>
+  </div>
+
+</mat-expansion-panel>

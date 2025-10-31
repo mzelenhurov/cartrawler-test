@@ -1,1 +1,15 @@
-/* You can add global styles to this file, and also import other style files */
+@use 'styles/material.theme';
+@use 'styles/themes';
+@use 'styles/mixins';
+@use 'styles/globals';
+@use 'styles/typography';
+@use '@angular/material' as mat;
+
+body {
+  color-scheme: light;
+  color: var(--mat-sys-on-surface);
+  margin: 0;
+}
+
+
+html, body { height: 100%; }

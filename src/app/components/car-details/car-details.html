@@ -1,0 +1,59 @@
+<section class="page">
+  <a routerLink="/" class="back ty-body-m">← Back to Cars</a>
+  @if (car()) {
+    <ng-container>
+      <div class="details-card">
+        <div class="photo-wrap">
+          <img
+            ngSrc="{{ car()!.pictureUrl }}"
+            width="900" height="675"
+            alt="{{ car()!.name }}"
+            class="photo"
+          />
+        </div>
+
+        <div class="info">
+          <h1 class="ty-title-m">{{ car()!.name }}</h1>
+          <div class="vendor ty-subtitle-m fw-semibold">
+            {{ car()!.vendorName }} • {{ car()!.code }}
+            <div class="brand">
+              <img [ngSrc]=logoUrl() [alt]="car().vendorName" width="113" height="63"/>
+            </div>
+          </div>
+
+          <div class="price ty-title-s fw-bold">
+            {{ car()!.price | currency: car()!.currency : 'symbol-narrow' : '1.0-0' }}
+          </div>
+
+          <ul class="specs">
+            <li><i class="icon i-transmission" style="color: var(--on-surface)"></i> {{ car()!.transmission }}</li>
+            <li><i class="icon i-fuel" style="color: var(--on-surface)"></i> {{ car()!.fuel }}</li>
+            <li><i class="icon i-car-door" style="color: var(--on-surface)"></i> Doors: {{ car()!.doors }}</li>
+            <li><i class="icon i-user" style="color: var(--on-surface)"></i> Seats: {{ car()!.passengers }}</li>
+            <li><i class="icon i-suitcase" style="color: var(--on-surface)"></i> Bags: {{ car()!.baggage }}</li>
+            <li><i class="icon i-snowflake" style="color: var(--on-surface)"></i>
+              Air conditioning: {{ car()!.airCondition ? 'Yes' : 'No' }}</li>
+            <li ><i class="icon i-airplane" style="opacity:.001"></i> Drive: {{ car()!.drive }}</li>
+          </ul>
+
+          <div class="actions">
+            <app-button >Book now</app-button>
+          </div>
+
+          <div class="meta">
+            <h4 class="ty-subtitle-s">Trip</h4>
+            <p class="ty-body-m">
+              Pickup: {{ trip()!.pickUpLocation }} — {{ trip()!.pickUpDateTime | date}}<br/>
+              Return: {{ trip()!.returnLocation }} — {{ trip()!.returnDateTime | date}}
+            </p>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+  } @else {
+    <ng-template>
+      <p class="ty-body-m">Vehicle not found.</p>
+    </ng-template>
+  }
+</section>

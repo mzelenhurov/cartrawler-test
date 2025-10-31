@@ -1,0 +1,25 @@
+<app-legend [trip]="trip()"></app-legend>
+<div class="sort-bar">
+  <mat-form-field appearance="outline" class="sort">
+    <mat-label>Sort by</mat-label>
+    <mat-select [value]="sortValue" (valueChange)="onSortChange($event)">
+      <mat-option value="price-asc">Price: Low → High</mat-option>
+      <mat-option value="price-desc">Price: High → Low</mat-option>
+      <mat-option value="vendor-asc">Vendor: A → Z</mat-option>
+      <mat-option value="vendor-desc">Vendor: Z → A</mat-option>
+      <mat-option value="name-asc">Model: A → Z</mat-option>
+      <mat-option value="name-desc">Model: Z → A</mat-option>
+    </mat-select>
+  </mat-form-field>
+</div>
+
+<section class="page">
+  @for (car of sortedCars(); track car.id) {
+    <div class="grid">
+    <app-card
+      [car]="car"
+    ></app-card>
+    </div>
+  }
+</section>
+

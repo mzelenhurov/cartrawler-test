@@ -1,0 +1,12 @@
+<header class="app-header" role="banner">
+  <a class="brand" routerLink="/">
+  </a>
+
+  <mat-slide-toggle
+    class="theme-toggle"
+    [checked]="isDark()"
+    (change)="onToggle($event.checked)"
+    aria-label="Toggle dark mode">
+    Dark
+  </mat-slide-toggle>
+</header>

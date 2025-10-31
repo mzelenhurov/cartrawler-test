@@ -1,0 +1,18 @@
+@mixin border-primary {
+  border: 1px solid var(--color-border);
+}
+@mixin border-container {
+  border: 1px solid var(--color-divider);
+}
+@mixin focus-ring {
+  outline: 2px solid var(--color-primary); outline-offset: 2px;
+}
+
+@mixin surface($layer: 1) {
+  background: if($layer == 1, var(--surface-1),
+    if($layer == 2, var(--surface-2),
+      var(--surface-3)));
+  @include border-container;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px var(--shadow-color);
+}

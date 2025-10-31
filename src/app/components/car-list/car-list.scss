@@ -1,0 +1,28 @@
+.page {
+  display: grid;
+  gap: 1rem;
+  background: inherit;
+  color: inherit;
+  grid-template-columns: 1fr;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  & {
+    margin: 16px 24px;
+  }
+
+  padding: var(--header-offset) var(--page-gutter) clamp(24px, 4vh, 48px);
+}
+
+.sort-bar {
+  margin: 0.75rem 0 0 1rem;;
+  display: flex; align-items: center; gap: 1rem;
+  justify-content: space-between;
+  .left { display: flex; gap: 1rem; }
+  .sort { min-width: 220px; }
+}

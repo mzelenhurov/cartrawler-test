@@ -1,0 +1,63 @@
+:root {
+  --fs-title-xl: clamp(2.25rem, 1.25rem + 2.5vw, 3rem);
+  --fs-title-l:  clamp(2rem,    1.15rem + 2.0vw, 2.625rem);
+  --fs-title-m:  clamp(1.75rem, 1.05rem + 1.8vw, 2.25rem);
+  --fs-title-s:  clamp(1.5rem,  0.95rem + 1.6vw, 2rem);
+
+  --fs-subtitle-xl: clamp(1.375rem, 0.95rem + 1.2vw, 1.75rem);
+  --fs-subtitle-l:  clamp(1.25rem,  0.9rem  + 1.0vw, 1.5rem);
+  --fs-subtitle-m:  clamp(1.125rem, 0.85rem + 0.6vw, 1.25rem);
+  --fs-subtitle-s:  clamp(1rem,     0.9rem  + 0.3vw, 1.125rem);
+
+  --fs-body-l: clamp(1rem,     0.95rem + 0.2vw, 1rem);
+  --fs-body-m: clamp(0.875rem, 0.85rem + 0.2vw, 0.875rem);
+  --fs-body-s: 0.75rem;
+
+    --lh-title-xl: 4.063rem;  --lh-title-l: 3.563rem;  --lh-title-m: 3.063rem;  --lh-title-s: 2.688rem;
+    --lh-subtitle-xl: 2.375rem; --lh-subtitle-l: 2.063rem; --lh-subtitle-m: 2.688rem; --lh-subtitle-s: 1.5rem;
+    --lh-body-l: 1.375rem; --lh-body-m: 1.188rem; --lh-body-s: 1.063rem;
+
+    --fw-regular: 400; --fw-semibold: 600; --fw-bold: 700;
+}
+@media (max-width: 480px) {
+  :root {
+    --lh-title-xl: 3.6rem;
+    --lh-title-l:  3.1rem;
+    --lh-title-m:  2.7rem;
+    --lh-title-s:  2.4rem;
+  }
+}
+
+@media (min-width: 1600px) {
+  :root {
+    --lh-title-xl: 4.2rem;
+  }
+}
+
+html, body {
+  font-family: var(--font-family-base), sans-serif;
+}
+body {
+  font-size: var(--fs-body-l);
+  line-height: var(--lh-body-l);
+  font-weight: var(--fw-regular);
+}
+
+.ty-title-xl { font-size: var(--fs-title-xl); line-height: var(--lh-title-xl); font-weight: var(--fw-bold); }
+.ty-title-l  { font-size: var(--fs-title-l);  line-height: var(--lh-title-l);  font-weight: var(--fw-bold); }
+.ty-title-m  { font-size: var(--fs-title-m);  line-height: var(--lh-title-m);  font-weight: var(--fw-bold); }
+.ty-title-s  { font-size: var(--fs-title-s);  line-height: var(--lh-title-s);  font-weight: var(--fw-semibold); }
+
+.ty-subtitle-xl { font-size: var(--fs-subtitle-xl); line-height: var(--lh-subtitle-xl); font-weight: var(--fw-semibold); }
+.ty-subtitle-l  { font-size: var(--fs-subtitle-l);  line-height: var(--lh-subtitle-l);  font-weight: var(--fw-semibold); }
+.ty-subtitle-m  { font-size: var(--fs-subtitle-m);  line-height: var(--lh-subtitle-m);  font-weight: var(--fw-semibold); }
+.ty-subtitle-s  { font-size: var(--fs-subtitle-s);  line-height: var(--lh-subtitle-s);  font-weight: var(--fw-semibold); }
+
+.ty-body-l { font-size: var(--fs-body-l); line-height: var(--lh-body-l); font-weight: var(--fw-regular); }
+.ty-body-m { font-size: var(--fs-body-m); line-height: var(--lh-body-m); font-weight: var(--fw-regular); }
+.ty-body-s { font-size: var(--fs-body-s); line-height: var(--lh-body-s); font-weight: var(--fw-regular); }
+
+.fw-regular  { font-weight: var(--fw-regular); }
+.fw-semibold { font-weight: var(--fw-semibold); }
+.fw-bold     { font-weight: var(--fw-bold); }
+
