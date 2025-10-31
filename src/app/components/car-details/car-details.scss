@@ -16,7 +16,7 @@
   padding: 1rem;
 
   @media (min-width: 900px) {
-    grid-template-columns: minmax(300px, 52%) 1fr;  /* photo left, info right */
+    grid-template-columns: minmax(300px, 52%) 1fr;
     padding: 1.2rem;
   }
 }
